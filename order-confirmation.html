@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .confirmation-container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .confirmation-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .confirmation-header .icon {
+            color: #4CAF50;
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        
+        .confirmation-header h1 {
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+        
+        .order-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .order-summary, .shipping-details {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-items {
+            margin-top: 20px;
+        }
+        
+        .order-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: #6c5ce7;
+            font-weight: 600;
+        }
+        
+        .order-total {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            text-align: right;
+        }
+        
+        .total-amount {
+            font-size: 20px;
+            font-weight: 700;
+            color: #CC0000;
+        }
+        
+        .confirmation-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn-primary {
+            background:#CC0000;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background: #ff1515;
+        }
+        
+        .btn-outline {
+            border: 1px solid #CC0000;
+            color: #CC0000;
+            padding: 12px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline:hover {
+            background: #f3f1ff;
+        }
+        
+        .order-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            color: #666;
+        }
+        
+        .info-value {
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .order-details {
+                flex-direction: column;
+            }
+            
+            .confirmation-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Mahalakshmi Boutique</a></h1>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Sarees</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="login.html" id="login-link">Login</a></li>
+                    <li id="dashboard-link" style="display:none;"><a href="dashboard.html">Dashboard</a></li>
+                    <li id="seller-link" style="display:none;"><a href="seller-dashboard.html">Seller</a></li>
+                    <li id="logout-link" style="display:none;"><a href="#" id="logout">Logout</a></li>
+                </ul>
+            </nav>
+            <div class="icons">
+                <a href="favorites.html"><i class="fas fa-heart"></i></a>
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a>
+                <div class="menu-btn"><i class="fas fa-bars"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Order Confirmation Section -->
+    <section class="confirmation-section">
+        <div class="container">
+            <div class="confirmation-container">
+                <div class="confirmation-header">
+                    <div class="icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h1>Order Confirmed!</h1>
+                    <p>Thank you for your purchase. Your order has been received and is being processed.</p>
+                    <p>We've sent the order confirmation to <strong id="customer-email">customer@example.com</strong></p>
+                </div>
+                
+                <div class="order-details">
+                    <div class="order-summary">
+                        <h3 class="section-title">Order Summary</h3>
+                        <div class="order-info">
+                            <span class="info-label">Order Number:</span>
+                            <span class="info-value" id="order-number">#MB20230001</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Order Date:</span>
+                            <span class="info-value" id="order-date">June 15, 2023</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Payment Method:</span>
+                            <span class="info-value" id="payment-method">Credit Card</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Payment Status:</span>
+                            <span class="info-value" id="payment-status">Paid</span>
+                        </div>
+                        
+                        <div class="order-items" id="order-items">
+                            <!-- Order items will be dynamically inserted here -->
+                            <div class="order-item">
+                                <div class="item-image">
+                                    <img src="images/saree1.jpg" alt="Pure Silk Kanjivaram Saree">
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name">Pure Silk Kanjivaram Saree</div>
+                                    <div class="item-spec">Color: Red with Golden Border</div>
+                                    <div class="item-spec">Size: Standard</div>
+                                    <div class="item-spec">Qty: 1</div>
+                                    <div class="item-price">₹4,999</div>
+                                </div>
+                            </div>
+                            
+                            <div class="order-item">
+                                <div class="item-image">
+                                    <img src="images/sa1.jpg" alt="Cotton Printed Saree">
+                                </div>
+                                <div class="item-details">
+                                    <div class="item-name">Cotton Printed Saree</div>
+                                    <div class="item-spec">Color: Blue with White Print</div>
+                                    <div class="item-spec">Size: Standard</div>
+                                    <div class="item-spec">Qty: 2</div>
+                                    <div class="item-price">₹1,998</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-total">
+                            <div class="order-info">
+                                <span class="info-label">Subtotal:</span>
+                                <span class="info-value" id="subtotal">₹3999</span>
+                            </div>
+                            <div class="order-info">
+                                <span class="info-label">Shipping:</span>
+                                <span class="info-value" id="shipping">₹99</span>
+                            </div>
+                            <div class="order-info">
+                                <span class="info-label">Discount:</span>
+                                <span class="info-value" id="discount">-₹500</span>
+                            </div>
+                            <div class="order-info">
+                                <span class="info-label">Total:</span>
+                                <span class="info-value total-amount" id="total">₹4,598</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-details">
+                        <h3 class="section-title">Shipping Details</h3>
+                        <div class="order-info">
+                            <span class="info-label">Name:</span>
+                            <span class="info-value" id="shipping-name">maha</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Phone:</span>
+                            <span class="info-value" id="shipping-phone">+91 9876543210</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Address:</span>
+                            <span class="info-value" id="shipping-address">123, MG Road, Chennai, Tamilnadu</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Delivery Method:</span>
+                            <span class="info-value" id="delivery-method">Standard Delivery (3-5 business days)</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Estimated Delivery:</span>
+                            <span class="info-value" id="estimated-delivery">June 20, 2023</span>
+                        </div>
+                        
+                        <h3 class="section-title" style="margin-top: 30px;">Billing Details</h3>
+                        <div class="order-info">
+                            <span class="info-label">Name:</span>
+                            <span class="info-value" id="billing-name">maha</span>
+                        </div>
+                        <div class="order-info">
+                            <span class="info-label">Address:</span>
+                            <span class="info-value" id="billing-address">123, MG Road, Chennai, Karnataka - 560001</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="confirmation-actions">
+                    <a href="products.html" class="btn-primary">Continue Shopping</a>
+                    <a href="order-tracking.html" class="btn-outline">Track Your Order</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Mahalakshmi Boutique</h3>
+                    <p>Bringing you the finest traditional sarees from across India since 1995.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Saree Street, Chennai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@mahalakshmiboutique.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Mahalakshmi Boutique. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // This script would normally fetch order details from the server or localStorage
+        // For demo purposes, we're using sample data
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get cart count from localStorage
+            updateCartCount();
+            
+            // In a real application, you would fetch the order details from:
+            // 1. The URL parameters (if coming from payment gateway)
+            // 2. localStorage (if the order was placed recently)
+            // 3. An API call to your backend
+            
+            // For this demo, we'll use sample order data
+            const order = {
+                id: 'MB' + new Date().getFullYear() + Math.floor(1000 + Math.random() * 9000),
+                date: new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }),
+                items: [
+                    {
+                        id: '1',
+                        name: 'Pure Silk Kanjivaram Saree',
+                        image: 'images/saree1.jpg',
+                        color: 'Red with Golden Border',
+                        size: 'Standard',
+                        quantity: 1,
+                        price: 4999
+                    },
+                    {
+                        id: '2',
+                        name: 'Cotton Printed Saree',
+                        image: 'images/sa1.jpg',
+                        color: 'Blue with White Print',
+                        size: 'Standard',
+                        quantity: 2,
+                        price: 999
+                    }
+                ],
+                subtotal: 6997,
+                shipping: 99,
+                discount: 500,
+                total: 6596,
+                customer: {
+                    name: 'maha',
+                    email: 'maha@gmail.com',
+                    phone: '+91 9876543210',
+                    shippingAddress: '123, MG Road, Chennai, Tamilnadu',
+                    billingAddress: '123, MG Road, Chennai, Tamilnadu'
+                },
+                payment: {
+                    method: 'Credit Card',
+                    status: 'Paid'
+                },
+                delivery: {
+                    method: 'Standard Delivery (3-5 business days)',
+                    estimatedDelivery: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric' 
+                    })
+                }
+            };
+            
+            // Populate the order details
+            populateOrderDetails(order);
+            
+            // In a real application, you would clear the cart after successful order
+            // localStorage.setItem('cart', JSON.stringify([]));
+        });
+        
+        function populateOrderDetails(order) {
+            document.getElementById('order-number').textContent = '#' + order.id;
+            document.getElementById('order-date').textContent = order.date;
+            document.getElementById('payment-method').textContent = order.payment.method;
+            document.getElementById('payment-status').textContent = order.payment.status;
+            document.getElementById('customer-email').textContent = order.customer.email;
+            
+            document.getElementById('subtotal').textContent = '₹' + order.subtotal.toLocaleString('en-IN');
+            document.getElementById('shipping').textContent = '₹' + order.shipping.toLocaleString('en-IN');
+            document.getElementById('discount').textContent = '-₹' + order.discount.toLocaleString('en-IN');
+            document.getElementById('total').textContent = '₹' + order.total.toLocaleString('en-IN');
+            
+            document.getElementById('shipping-name').textContent = order.customer.name;
+            document.getElementById('shipping-phone').textContent = order.customer.phone;
+            document.getElementById('shipping-address').textContent = order.customer.shippingAddress;
+            document.getElementById('delivery-method').textContent = order.delivery.method;
+            document.getElementById('estimated-delivery').textContent = order.delivery.estimatedDelivery;
+            
+            document.getElementById('billing-name').textContent = order.customer.name;
+            document.getElementById('billing-address').textContent = order.customer.billingAddress;
+            
+            // Populate order items
+            const orderItemsContainer = document.getElementById('order-items');
+            orderItemsContainer.innerHTML = '';
+            
+            order.items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'order-item';
+                itemElement.innerHTML = `
+                    <div class="item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-spec">Color: ${item.color}</div>
+                        <div class="item-spec">Size: ${item.size}</div>
+                        <div class="item-spec">Qty: ${item.quantity}</div>
+                        <div class="item-price">₹${(item.price * item.quantity).toLocaleString('en-IN')}</div>
+                    </div>
+                `;
+                orderItemsContainer.appendChild(itemElement);
+            });
+        }
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            document.getElementById('cart-count').textContent = count;
+        }
+    </script>
+</body>
+</html>

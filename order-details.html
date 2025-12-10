@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header (same as index.html) -->
+    <header class="header">
+        <!-- Same header content as index.html -->
+    </header>
+
+    <!-- Order Details Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <!-- Same sidebar as dashboard.html or seller-dashboard.html -->
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-header">
+                        <h2>Order Details</h2>
+                        <a href="orders.html" class="btn btn-outline">Back to Orders</a>
+                    </div>
+                    <div class="order-details">
+                        <div class="order-summary">
+                            <div class="order-info">
+                                <div class="info-item">
+                                    <span class="info-label">Order ID:</span>
+                                    <span class="info-value">MB12345</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Order Date:</span>
+                                    <span class="info-value">15 Oct 2023, 10:30 AM</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Order Status:</span>
+                                    <span class="info-value status-processing">Processing</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Payment Method:</span>
+                                    <span class="info-value">Credit Card (Ending with 4242)</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Payment Status:</span>
+                                    <span class="info-value status-paid">Paid</span>
+                                </div>
+                            </div>
+                            <div class="order-timeline">
+                                <h3>Order Timeline</h3>
+                                <div class="timeline">
+                                    <div class="timeline-item active">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h4>Order Placed</h4>
+                                            <p>15 Oct 2023, 10:30 AM</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h4>Order Confirmed</h4>
+                                            <p>15 Oct 2023, 11:45 AM</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h4>Processing</h4>
+                                            <p>Expected by 16 Oct 2023</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h4>Shipped</h4>
+                                            <p>Not yet shipped</p>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-content">
+                                            <h4>Delivered</h4>
+                                            <p>Not yet delivered</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-items">
+                            <h3>Order Items</h3>
+                            <table class="order-items-table">
+                                <thead>
+                                    <tr>
+                                        <th>Product</th>
+                                        <th>Price</th>
+                                        <th>Quantity</th>
+                                        <th>Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <img src="images/saree1.jpg" alt="Product Image">
+                                                <div>
+                                                    <h4>Pure Silk Kanjivaram Saree</h4>
+                                                    <p>SKU: MB1001</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>₹4,999</td>
+                                        <td>1</td>
+                                        <td>₹4,999</td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="product-info">
+                                                <img src="images/saree2.jpg" alt="Product Image">
+                                                <div>
+                                                    <h4>Cotton Printed Saree</h4>
+                                                    <p>SKU: MB1002</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>₹999</td>
+                                        <td>1</td>
+                                        <td>₹999</td>
+                                    </tr>
+                                </tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td colspan="3">Subtotal</td>
+                                        <td>₹5,998</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">Shipping</td>
+                                        <td>₹50</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="3">Tax (5%)</td>
+                                        <td>₹299.90</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td colspan="3">Total</td>
+                                        <td>₹6,347.90</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="order-addresses">
+                            <div class="shipping-address">
+                                <h3>Shipping Address</h3>
+                                <p>Priya Sharma</p>
+                                <p>123, MG Road</p>
+                                <p>Bangalore, Karnataka 560001</p>
+                                <p>India</p>
+                                <p>Phone: 9876543210</p>
+                            </div>
+                            <div class="billing-address">
+                                <h3>Billing Address</h3>
+                                <p>Same as shipping address</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="footer">
+        <!-- Same footer content as index.html -->
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

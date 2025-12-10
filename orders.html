@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header (same as index.html) -->
+    <header class="header">
+        <!-- Same header content as index.html -->
+    </header>
+
+    <!-- Orders Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <!-- Same sidebar as dashboard.html -->
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-header">
+                        <h2>My Orders</h2>
+                    </div>
+                    <div class="orders-list">
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div class="order-id">Order #MB12345</div>
+                                <div class="order-date">Placed on 15 Oct 2023</div>
+                                <div class="order-status status-processing">Processing</div>
+                                <div class="order-total">₹5,999</div>
+                            </div>
+                            <div class="order-items">
+                                <div class="order-item">
+                                    <img src="images/saree1.jpg" alt="Product Image">
+                                    <div class="item-info">
+                                        <h4>Pure Silk Kanjivaram Saree</h4>
+                                        <p>Quantity: 1</p>
+                                        <p>₹4,999</p>
+                                    </div>
+                                </div>
+                                <div class="order-item">
+                                    <img src="images/saree2.jpg" alt="Product Image">
+                                    <div class="item-info">
+                                        <h4>Cotton Printed Saree</h4>
+                                        <p>Quantity: 1</p>
+                                        <p>₹999</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-actions">
+                                <a href="order-details.html?id=MB12345" class="btn btn-outline">View Details</a>
+                                <button class="btn btn-outline">Track Order</button>
+                                <button class="btn btn-outline">Cancel Order</button>
+                            </div>
+                        </div>
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div class="order-id">Order #MB12344</div>
+                                <div class="order-date">Placed on 10 Oct 2023</div>
+                                <div class="order-status status-delivered">Delivered</div>
+                                <div class="order-total">₹3,499</div>
+                            </div>
+                            <div class="order-items">
+                                <div class="order-item">
+                                    <img src="images/saree3.jpg" alt="Product Image">
+                                    <div class="item-info">
+                                        <h4>Banarasi Silk Saree</h4>
+                                        <p>Quantity: 1</p>
+                                        <p>₹3,499</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="order-actions">
+                                <a href="order-details.html?id=MB12344" class="btn btn-outline">View Details</a>
+                                <button class="btn btn-outline">Buy Again</button>
+                                <button class="btn btn-outline">Return/Exchange</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="footer">
+        <!-- Same footer content as index.html -->
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/orders.js"></script>
+</body>
+</html>

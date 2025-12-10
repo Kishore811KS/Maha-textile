@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Management | Mahalakshmi Boutique - Seller Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Mahalakshmi Boutique</a></h1>
+                <span class="seller-badge">Seller Dashboard</span>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="seller-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="seller-orders.html" class="active"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="seller-products.html"><i class="fas fa-tshirt"></i> Products</a></li>
+                    <li><a href="add-product.html"><i class="fas fa-plus-circle"></i> Add Product</a></li>
+                    <li><a href="login.html" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Seller Orders Section -->
+    <section class="seller-orders">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-shopping-bag"></i> Order Management</h2>
+                <div class="dashboard-actions">
+                    <div class="search-box">
+                        <input type="text" id="order-search" placeholder="Search orders...">
+                        <button id="search-order-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="filter-dropdown">
+                        <select id="order-filter">
+                            <option value="all">All Orders</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-orders">0</h3>
+                        <p>Total Orders</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-sales">₹0</h3>
+                        <p>Total Sales</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    <span class="badge" id="pending-orders">0</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="processing-orders">0</h3>
+                        <p>Processing</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="shipped-orders">0</h3>
+                        <p>Shipped</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="orders-table-container">
+                <table class="orders-table">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-list">
+                        <!-- Orders will be loaded here via JavaScript -->
+                        <tr>
+                            <td colspan="7" class="text-center">Loading orders...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="pagination">
+                    <button id="prev-page" disabled><i class="fas fa-chevron-left"></i> Previous</button>
+                    <div class="page-numbers" id="page-numbers">
+                        <span class="active">1</span>
+                    </div>
+                    <button id="next-page">Next <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Status Modal -->
+    <div class="modal" id="status-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Order Status</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="update-status-form">
+                    <input type="hidden" id="order-id">
+                    <div class="form-group">
+                        <label for="status-select">Select Status</label>
+                        <select id="status-select" class="form-control">
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="tracking-container" style="display: none;">
+                        <label for="tracking-number">Tracking Number</label>
+                        <input type="text" id="tracking-number" class="form-control" placeholder="Enter tracking number">
+                    </div>
+                    <div class="form-group">
+                        <label for="status-notes">Notes (Optional)</label>
+                        <textarea id="status-notes" class="form-control" rows="3" placeholder="Add any notes for the customer..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Update Status</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="order-modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Order Details - <span id="modal-order-id"></span></h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="order-details-container">
+                    <div class="order-summary">
+                        <div class="order-info">
+                            <h4>Order Information</h4>
+                            <p><strong>Order Date:</strong> <span id="order-date"></span></p>
+                            <p><strong>Order Status:</strong> <span id="order-status" class="status-badge"></span></p>
+                            <p><strong>Payment Method:</strong> <span id="payment-method"></span></p>
+                            <p><strong>Payment Status:</strong> <span id="payment-status"></span></p>
+                        </div>
+                        <div class="customer-info">
+                            <h4>Customer Information</h4>
+                            <p><strong>Name:</strong> <span id="customer-name"></span></p>
+                            <p><strong>Email:</strong> <span id="customer-email"></span></p>
+                            <p><strong>Phone:</strong> <span id="customer-phone"></span></p>
+                        </div>
+                        <div class="shipping-info">
+                            <h4>Shipping Address</h4>
+                            <p id="shipping-address"></p>
+                        </div>
+                    </div>
+
+                    <div class="order-items">
+                        <h4>Order Items</h4>
+                        <table class="items-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Subtotal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="order-items-list">
+                                <!-- Order items will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="order-totals">
+                        <div class="totals-row">
+                            <span>Subtotal:</span>
+                            <span id="order-subtotal">₹0.00</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Shipping:</span>
+                            <span id="order-shipping">₹0.00</span>
+                        </div>
+                        <div class="totals-row">
+                            <span>Tax (5%):</span>
+                            <span id="order-tax">₹0.00</span>
+                        </div>
+                        <div class="totals-row grand-total">
+                            <span>Total:</span>
+                            <span id="order-total">₹0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="order-notes">
+                        <h4>Order Notes</h4>
+                        <div id="order-notes-content">
+                            <p>No notes available for this order.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="print-order">Print Order</button>
+                <button class="btn" id="update-status-btn">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/seller-orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .profile-picture {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f8e1e7;
+            margin: 0 auto 20px;
+        }
+        
+        .profile-upload {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .profile-upload input {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .profile-upload-btn {
+            background: #9e2146;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .profile-details {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .profile-tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .profile-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .profile-tab.active {
+            color: #9e2146;
+            font-weight: 500;
+        }
+        
+        .profile-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #9e2146;
+        }
+        
+        .boutique-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .boutique-image {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            height: 150px;
+        }
+        
+        .boutique-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .add-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            cursor: pointer;
+        }
+        
+        .add-image i {
+            font-size: 2rem;
+            color: #9e2146;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Mahalakshmi Boutique</a></h1>
+                <span class="seller-badge">Seller Dashboard</span>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="seller-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="seller-products.html"><i class="fas fa-tshirt"></i> Products</a></li>
+                    <li><a href="seller-orders.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="seller-sales.html"><i class="fas fa-rupee-sign"></i> Sales</a></li>
+                    <li><a href="seller-profile.html" class="active"><i class="fas fa-user"></i> Profile</a></li>
+                </ul>
+            </nav>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile">
+        <div class="container">
+            <div class="page-header">
+                <h1>My Profile</h1>
+                <div class="breadcrumb">
+                    <a href="seller-dashboard.html">Dashboard</a> / <span>Profile</span>
+                </div>
+            </div>
+            
+            <div class="profile-container">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-upload">
+                        <img src="images/default-avatar.jpg" alt="Profile Picture" class="profile-picture" id="profile-picture">
+                        <input type="file" id="profile-upload-input" accept="image/*">
+                        <label for="profile-upload-input" class="profile-upload-btn">
+                            <i class="fas fa-camera"></i> Change Photo
+                        </label>
+                    </div>
+                    <h2 id="seller-name">Priya Sharma</h2>
+                    <p id="seller-email">priya@mahalakshmiboutique.com</p>
+                    <p id="seller-phone">+91 9876543210</p>
+                    <div class="seller-rating">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span>4.5 (24 reviews)</span>
+                    </div>
+                </div>
+                
+                <!-- Profile Content -->
+                <div class="profile-details">
+                    <div class="profile-tabs">
+                        <div class="profile-tab active" data-tab="personal">Personal Info</div>
+                        <div class="profile-tab" data-tab="boutique">Boutique Info</div>
+                        <div class="profile-tab" data-tab="password">Password</div>
+                    </div>
+                    
+                    <!-- Personal Info Tab -->
+                    <div class="tab-content active" id="personal-tab">
+                        <form id="personal-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="first-name">First Name</label>
+                                    <input type="text" id="first-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="last-name">Last Name</label>
+                                    <input type="text" id="last-name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address">Address</label>
+                                <textarea id="address" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancel-personal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Boutique Info Tab -->
+                    <div class="tab-content" id="boutique-tab">
+                        <form id="boutique-form">
+                            <div class="form-group">
+                                <label for="boutique-name">Boutique Name</label>
+                                <input type="text" id="boutique-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="boutique-desc">Description</label>
+                                <textarea id="boutique-desc" rows="4"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Boutique Images</label>
+                                <div class="boutique-images">
+                                    <div class="boutique-image">
+                                        <img src="images/boutique1.jpg" alt="Boutique Image">
+                                        <div class="remove-image"><i class="fas fa-times"></i></div>
+                                    </div>
+                                    <div class="boutique-image">
+                                        <img src="images/boutique2.jpg" alt="Boutique Image">
+                                        <div class="remove-image"><i class="fas fa-times"></i></div>
+                                    </div>
+                                    <div class="boutique-image add-image">
+                                        <i class="fas fa-plus"></i>
+                                        <input type="file" style="display: none;" accept="image/*">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="boutique-address">Boutique Address</label>
+                                <textarea id="boutique-address" rows="3"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancel-boutique">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Password Tab -->
+                    <div class="tab-content" id="password-tab">
+                        <form id="password-form">
+                            <div class="form-group">
+                                <label for="current-password">Current Password</label>
+                                <input type="password" id="current-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="new-password">New Password</label>
+                                <input type="password" id="new-password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm New Password</label>
+                                <input type="password" id="confirm-password" required>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="cancel-password">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notification Element -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/seller-profile.js"></script>
+    <script>
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in and is a seller
+            const user = JSON.parse(localStorage.getItem('user'));
+            if (!user || user.role !== 'seller') {
+                window.location.href = 'login.html?redirect=seller-profile.html';
+                return;
+            }
+
+            loadProfileData();
+            setupTabSwitching();
+            setupImageUploads();
+        });
+
+        function setupTabSwitching() {
+            document.querySelectorAll('.profile-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Update active tab
+                    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-tab');
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+        }
+
+        function setupImageUploads() {
+            // Profile picture upload
+            document.getElementById('profile-upload-input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('profile-picture').src = event.target.result;
+                        showNotification('Profile picture updated successfully');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Boutique image upload
+            document.querySelector('.add-image').addEventListener('click', function() {
+                this.querySelector('input').click();
+            });
+
+            document.querySelector('.add-image input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const newImage = document.createElement('div');
+                        newImage.className = 'boutique-image';
+                        newImage.innerHTML = `
+                            <img src="${event.target.result}" alt="Boutique Image">
+                            <div class="remove-image"><i class="fas fa-times"></i></div>
+                        `;
+                        document.querySelector('.boutique-images').insertBefore(newImage, document.querySelector('.add-image'));
+                        showNotification('Boutique image added successfully');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Remove boutique image
+            document.querySelector('.boutique-images').addEventListener('click', function(e) {
+                if (e.target.closest('.remove-image')) {
+                    if (confirm('Are you sure you want to remove this image?')) {
+                        e.target.closest('.boutique-image').remove();
+                        showNotification('Image removed successfully');
+                    }
+                }
+            });
+        }
+
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.backgroundColor = isError ? '#f44336' : '#4CAF50';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

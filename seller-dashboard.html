@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Dashboard | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Header (same as index.html) -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Mahalakshmi Boutique</a></h1>
+                <span class="seller-badge">Seller Dashboard</span>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="seller-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="seller-orders.html" class="active"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="seller-products.html"><i class="fas fa-tshirt"></i> Products</a></li>
+                    <li><a href="add-product.html"><i class="fas fa-plus-circle"></i> Add Product</a></li>
+                    <li><a href="login.html" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+    <!-- Seller Dashboard Section -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-container">
+                <div class="dashboard-sidebar">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <img src="images/seller-avatar.jpg" alt="Seller Avatar">
+                        </div>
+                        <div class="user-info">
+                            <h3 id="seller-name">Mahalakshmi Boutique</h3>
+                            <p id="seller-email">boutique@example.com</p>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li><a href="seller-dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                        <li><a href="seller-products.html"><i class="fas fa-tshirt"></i> Products</a></li>
+                        <li><a href="seller-orders.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                        <li><a href="seller-sales.html"><i class="fas fa-chart-line"></i> Sales Report</a></li>
+                        <li><a href="seller-profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                        <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                    </ul>
+                </div>
+                <div class="dashboard-content">
+                    <div class="dashboard-header">
+                        <h2>Seller Dashboard</h2>
+                        <a href="add-product.html" class="btn">Add New Product</a>
+                    </div>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-rupee-sign"></i>
+                            <h3>₹25,999</h3>
+                            <p>Total Sales</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shopping-bag"></i>
+                            <h3>18</h3>
+                            <p>Total Orders</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-tshirt"></i>
+                            <h3>42</h3>
+                            <p>Total Products</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-star"></i>
+                            <h3>4.8</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3>Recent Orders</h3>
+                        <div class="table-responsive">
+                            <table class="order-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Date</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seller-orders">
+                                    <tr>
+                                        <td>MB12345</td>
+                                        <td>15 Oct 2023</td>
+                                        <td>Priya Sharma</td>
+                                        <td>₹5,999</td>
+                                        <td><span class="order-status status-processing">Processing</span></td>
+                                        <td><a href="order-details.html?id=MB12345" class="view-order">View</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>MB12344</td>
+                                        <td>10 Oct 2023</td>
+                                        <td>Anjali Patel</td>
+                                        <td>₹3,499</td>
+                                        <td><span class="order-status status-delivered">Delivered</span></td>
+                                        <td><a href="order-details.html?id=MB12344" class="view-order">View</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="dashboard-section">
+                        <h3>Recent Products</h3>
+                        <div class="table-responsive">
+                            <table class="order-table">
+                                <thead>
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Product Name</th>
+                                        <th>Price</th>
+                                        <th>Stock</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="seller-products">
+                                    <!-- Original 2 products -->
+                                    <tr>
+                                        <td>
+                                            <div class="product-image-small">
+                                                <img src="images/sa1.jpg" alt="Pure Silk Kanjivaram Saree">
+                                            </div>
+                                        </td>
+                                        <td>Pure Silk Kanjivaram Saree</td>
+                                        <td>₹4,999</td>
+                                        <td>8</td>
+                                        <td>
+                                            <a href="edit-product.html?id=1" class="btn btn-sm">Edit</a>
+                                            <button class="btn btn-sm btn-danger delete-product" data-id="1">Delete</button>
+                                        </td>
+                                    </tr>
+                                    
+                                    <!-- Additional 10 saree products -->
+                                   
+                                   
+                                    <tr>
+                                        <td>
+                                            <div class="product-image-small">
+                                                <img src="images/sa2.jpg" alt="Tussar Silk Saree">
+                                            </div>
+                                        </td>
+                                        <td>Tussar Silk Saree (Mustard)</td>
+                                        <td>₹3,899</td>
+                                        <td>11</td>
+                                        <td>
+                                            <a href="edit-product.html?id=11" class="btn btn-sm">Edit</a>
+                                            <button class="btn btn-sm btn-danger delete-product" data-id="11">Delete</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="product-image-small">
+                                                <img src="images/sa3.jpg" alt="Bandhani Saree">
+                                            </div>
+                                        </td>
+                                        <td>Bandhani Tie & Dye Saree (Pink)</td>
+                                        <td>₹2,599</td>
+                                        <td>13</td>
+                                        <td>
+                                            <a href="edit-product.html?id=12" class="btn btn-sm">Edit</a>
+                                            <button class="btn btn-sm btn-danger delete-product" data-id="12">Delete</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (same as index.html) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Mahalakshmi Boutique</h3>
+                    <p>Bringing you the finest traditional sarees from across India since 1995.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Shop</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Saree Street, Chennai, India</li>
+                        <li><i class="fas fa-phone"></i> +91 9876543210</li>
+                        <li><i class="fas fa-envelope"></i> info@mahalakshmiboutique.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Mahalakshmi Boutique. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/seller.js"></script>
+</body>
+</html>

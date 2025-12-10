@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Saree Product | Mahalakshmi Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        /* Additional styles for image preview */
+        .image-upload-container {
+            margin-bottom: 20px;
+        }
+        
+        .image-upload-box {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .image-upload-box:hover, .image-upload-box.dragover {
+            border-color: #6c5ce7;
+            background-color: #f8f9fa;
+        }
+        
+        .image-upload-box i {
+            font-size: 48px;
+            color: #6c5ce7;
+            margin-bottom: 10px;
+        }
+        
+        .image-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .preview-item {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        
+        .spec-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        
+        .spec-row input {
+            flex: 1;
+        }
+        
+        .remove-spec {
+            width: auto;
+            padding: 8px 12px;
+        }
+        
+        /* Notification style */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .notification.show {
+            display: block;
+            animation: fadeInOut 3s ease-in-out;
+        }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-20px); }
+            10% { opacity: 1; transform: translateY(0); }
+            90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><a href="index.html">Mahalakshmi Boutique</a></h1>
+                <span class="seller-badge">Seller Dashboard</span>
+            </div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="seller-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="seller-orders.html" class="active"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="seller-products.html"><i class="fas fa-tshirt"></i> Products</a></li>
+                    <li><a href="seller-add-product.html"><i class="fas fa-plus-circle"></i> Add Product</a></li>
+                    <li><a href="login.html" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+            <div class="menu-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- Add Product Section -->
+    <section class="add-product">
+        <div class="container">
+            <div class="page-header">
+                <h1>Add New Saree</h1>
+                <div class="breadcrumb">
+                    <a href="seller-dashboard.html">Dashboard</a> / <span>Add Product</span>
+                </div>
+            </div>
+
+            <form id="product-form" class="product-form">
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-name">Saree Name*</label>
+                            <input type="text" id="product-name" required placeholder="e.g., Pure Silk Kanjivaram Saree">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-category">Category*</label>
+                            <select id="product-category" required>
+                                <option value="">Select Category</option>
+                                <option value="silk">Silk Sarees</option>
+                                <option value="cotton">Cotton Sarees</option>
+                                <option value="banarasi">Banarasi Sarees</option>
+                                <option value="georgette">Georgette Sarees</option>
+                                <option value="chiffon">Chiffon Sarees</option>
+                                <option value="designer">Designer Sarees</option>
+                                <option value="kanjeevaram">Kanjeevaram Sarees</option>
+                                <option value="tussar">Tussar Silk Sarees</option>
+                                <option value="bandhani">Bandhani Sarees</option>
+                                <option value="linen">Linen Sarees</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-price">Selling Price (₹)*</label>
+                            <input type="number" id="product-price" min="1" required placeholder="e.g., 4999">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-original-price">Original Price (₹)</label>
+                            <input type="number" id="product-original-price" min="1" placeholder="e.g., 6999">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-stock">Stock Quantity*</label>
+                            <input type="number" id="product-stock" min="0" required placeholder="e.g., 10">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-sku">SKU Code</label>
+                            <input type="text" id="product-sku" placeholder="e.g., MB-SILK-001">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-description">Description*</label>
+                        <textarea id="product-description" rows="5" required placeholder="Detailed description about the saree..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Product Images</h2>
+                    <div class="form-group">
+                        <div class="image-upload-container">
+                            <div class="image-upload-box" id="image-upload-box">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & drop saree images here or click to browse</p>
+                                <input type="file" id="product-images" multiple accept="image/*" style="display: none;">
+                            </div>
+                            <div class="image-preview" id="image-preview"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Additional Details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-material">Material*</label>
+                            <input type="text" id="product-material" required placeholder="e.g., Pure Silk">
+                        </div>
+                        <div class="form-group">
+                            <label for="product-color">Color*</label>
+                            <input type="text" id="product-color" required placeholder="e.g., Red with Golden Border">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="product-blouse">Blouse Included*</label>
+                            <select id="product-blouse" required>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-delivery">Delivery Time*</label>
+                            <select id="product-delivery" required>
+                                <option value="3-5 business days">3-5 business days</option>
+                                <option value="5-7 business days">5-7 business days</option>
+                                <option value="7-10 business days">7-10 business days</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="product-specifications">Specifications</label>
+                        <div id="specifications-container">
+                            <div class="spec-row">
+                                <input type="text" class="spec-key" placeholder="Specification (e.g., Length)">
+                                <input type="text" class="spec-value" placeholder="Value (e.g., 5.5 meters)">
+                                <button type="button" class="btn btn-danger remove-spec">Remove</button>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="add-spec">Add Specification</button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Saree</button>
+                    <button type="button" class="btn btn-outline" id="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Notification Element -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // DOM Elements
+        const imageUploadBox = document.getElementById('image-upload-box');
+        const fileInput = document.getElementById('product-images');
+        const imagePreview = document.getElementById('image-preview');
+        const maxFiles = 5;
+        const notification = document.getElementById('notification');
+    
+        // Show notification
+        function showNotification(message, isSuccess = true) {
+            if (notification) {
+                notification.textContent = message;
+                notification.style.backgroundColor = isSuccess ? '#4CAF50' : '#f44336';
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+        }
+    
+        // Image upload functionality
+        if (imageUploadBox && fileInput) {
+            imageUploadBox.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files).slice(0, maxFiles);
+                
+                if (files.length > maxFiles) {
+                    showNotification(`You can upload maximum ${maxFiles} images`, false);
+                    return;
+                }
+                
+                if (imagePreview) imagePreview.innerHTML = '';
+                
+                files.forEach(file => {
+                    if (!file.type.match('image.*')) {
+                        showNotification('Only image files are allowed', false);
+                        return;
+                    }
+                    
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        if (imagePreview) {
+                            const previewItem = document.createElement('div');
+                            previewItem.className = 'preview-item';
+                            previewItem.innerHTML = `
+                                <img src="${e.target.result}" alt="Preview">
+                                <button class="remove-image" data-file="${file.name}">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            `;
+                            imagePreview.appendChild(previewItem);
+                        }
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+        }
+    
+        // Drag and drop functionality
+        if (imageUploadBox) {
+            imageUploadBox.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                imageUploadBox.classList.add('dragover');
+            });
+    
+            imageUploadBox.addEventListener('dragleave', () => {
+                imageUploadBox.classList.remove('dragover');
+            });
+    
+            imageUploadBox.addEventListener('drop', (e) => {
+                e.preventDefault();
+                imageUploadBox.classList.remove('dragover');
+                if (fileInput) {
+                    fileInput.files = e.dataTransfer.files;
+                    const event = new Event('change');
+                    fileInput.dispatchEvent(event);
+                }
+            });
+        }
+    
+        // Remove image
+        if (imagePreview) {
+            imagePreview.addEventListener('click', (e) => {
+                if (e.target.closest('.remove-image')) {
+                    e.target.closest('.preview-item').remove();
+                }
+            });
+        }
+    
+        // Add specification fields
+        const addSpecBtn = document.getElementById('add-spec');
+        if (addSpecBtn) {
+            addSpecBtn.addEventListener('click', () => {
+                const container = document.getElementById('specifications-container');
+                if (container) {
+                    const newRow = document.createElement('div');
+                    newRow.className = 'spec-row';
+                    newRow.innerHTML = `
+                        <input type="text" class="spec-key" placeholder="Specification (e.g., Length)">
+                        <input type="text" class="spec-value" placeholder="Value (e.g., 5.5 meters)">
+                        <button type="button" class="btn btn-danger remove-spec">Remove</button>
+                    `;
+                    container.appendChild(newRow);
+                }
+            });
+        }
+    
+        // Remove specification fields
+        const specContainer = document.getElementById('specifications-container');
+        if (specContainer) {
+            specContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('remove-spec')) {
+                    e.target.closest('.spec-row').remove();
+                }
+            });
+        }
+    
+        // Safe storage function with quota management
+        function safeLocalStorageSet(key, value) {
+            try {
+                // Clean up old products if we're saving products
+                if (key === 'products') {
+                    let existing = JSON.parse(localStorage.getItem(key)) || [];
+                    // Keep only the most recent 50 products
+                    existing = existing.slice(-50);
+                    localStorage.setItem(key, JSON.stringify(existing));
+                }
+                
+                localStorage.setItem(key, JSON.stringify(value));
+                return true;
+            } catch (e) {
+                console.error('LocalStorage error:', e);
+                showNotification('Could not save product due to storage limits. Please try with smaller images.', false);
+                return false;
+            }
+        }
+        
+    
+        // Form submission
+        const productForm = document.getElementById('product-form');
+        if (productForm) {
+            productForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const productName = document.getElementById('product-name')?.value;
+                const category = document.getElementById('product-category')?.value;
+                const price = parseFloat(document.getElementById('product-price')?.value);
+                const originalPrice = parseFloat(document.getElementById('product-original-price')?.value) || price * 1.5;
+                const stock = parseInt(document.getElementById('product-stock')?.value);
+                const sku = document.getElementById('product-sku')?.value;
+                const description = document.getElementById('product-description')?.value;
+                const material = document.getElementById('product-material')?.value;
+                const color = document.getElementById('product-color')?.value;
+                const blouse = document.getElementById('product-blouse')?.value;
+                const delivery = document.getElementById('product-delivery')?.value;
+                
+                // Validate required fields
+                if (!productName || !category || isNaN(price) || isNaN(stock) || !description || !material || !color) {
+                    showNotification('Please fill all required fields', false);
+                    return;
+                }
+                
+                // Get images (as data URLs)
+                const previewItems = document.querySelectorAll('.preview-item');
+                const images = Array.from(previewItems).map(item => {
+                    return item.querySelector('img')?.src;
+                }).filter(Boolean);
+                
+                if (images.length === 0) {
+                    showNotification('Please upload at least one product image', false);
+                    return;
+                }
+                
+                // Get specifications
+                const specRows = document.querySelectorAll('.spec-row');
+                const specifications = {};
+                specRows.forEach(row => {
+                    const key = row.querySelector('.spec-key')?.value;
+                    const value = row.querySelector('.spec-value')?.value;
+                    if (key && value) {
+                        specifications[key] = value;
+                    }
+                });
+                
+                // Create new product with unique ID
+                const newProduct = {
+                    id: 'prod_' + Date.now().toString(),
+                    name: productName,
+                    price: price,
+                    originalPrice: originalPrice,
+                    category: category,
+                    description: description,
+                    images: images,
+                    stock: stock,
+                    material: material,
+                    color: color,
+                    blouse: blouse,
+                    delivery: delivery,
+                    specifications: specifications,
+                    rating: 0,
+                    reviews: 0,
+                    seller: 'Mahalakshmi Boutique',
+                    sku: sku || `MB-${category.substring(0, 3).toUpperCase()}-${Date.now().toString().slice(-4)}`,
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save product to localStorage with quota management
+                let existingProducts = JSON.parse(localStorage.getItem('products')) || [];
+                existingProducts.push(newProduct);
+                
+                if (!safeLocalStorageSet('products', existingProducts)) {
+                    return; // Don't proceed if storage failed
+                }
+                
+                showNotification('Saree added successfully!');
+                
+                // Reset form
+                productForm.reset();
+                if (imagePreview) imagePreview.innerHTML = '';
+                if (specContainer) {
+                    specContainer.innerHTML = `
+                        <div class="spec-row">
+                            <input type="text" class="spec-key" placeholder="Specification (e.g., Length)">
+                            <input type="text" class="spec-value" placeholder="Value (e.g., 5.5 meters)">
+                            <button type="button" class="btn btn-danger remove-spec">Remove</button>
+                        </div>
+                    `;
+                }
+                
+                // Redirect after a short delay
+                setTimeout(() => {
+                    window.location.href = 'seller-products.html';
+                }, 1500);
+            });
+        }
+    
+        // Cancel button
+        const cancelBtn = document.getElementById('cancel-btn');
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+                    window.location.href = 'seller-products.html';
+                }
+            });
+        }
+    
+        // Logout button
+        const logoutBtn = document.getElementById('logout-btn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    window.location.href = 'login.html';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
